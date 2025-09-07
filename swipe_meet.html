@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swipe & Meet</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') no-repeat center center/cover;
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: rgba(0, 0, 0, 0.65);
+      border-radius: 15px;
+      padding: 20px;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: 0px 0px 15px rgba(0,0,0,0.8);
+    }
+    h1 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      background: linear-gradient(to right, #ff0057, #ff9900);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p {
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+    .online {
+      background: black;
+      color: yellow;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .timer {
+      background: #ff007f;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-bottom: 15px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .start-btn {
+      background: #ff007f;
+      color: white;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0px 0px 10px #ff007f;
+      transition: 0.3s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .start-btn:hover {
+      background: #ff3399;
+      box-shadow: 0px 0px 15px #ff3399;
+    }
+    .emojis {
+      margin-top: 10px;
+      font-size: 1.3rem;
+    }
+  </style>
+  <script>
+    // Countdown Timer
+    let time = 180;
+    function updateTimer() {
+      let minutes = Math.floor(time / 60);
+      let seconds = time % 60;
+      document.getElementById("timer").textContent = `⏳ Hurry! Offer ends in ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+      if (time > 0) {
+        time--;
+        setTimeout(updateTimer, 1000);
+      } else {
+        document.getElementById("timer").textContent = "❌ Offer expired!";
+      }
+    }
+    window.onload = updateTimer;
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>💘 Swipe, Chat & Meet – Your Perfect Match Awaits!</h1>
+    <p>Find real singles near you, chat instantly and plan your first date tonight. Don’t wait – they’re online now!</p>
+
+    <div class="online">💬 3,000 people online near you</div>
+    <div id="timer" class="timer"></div><br>
+
+    <a href="https://your-link-here.com" class="start-btn">Start Now ➜</a>
+
+    <div class="emojis">💑 💕 😍 💋 🌹 💞</div>
+  </div>
+</body>
+</html>
